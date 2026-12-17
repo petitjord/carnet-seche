@@ -237,6 +237,31 @@ body.noscroll{overflow:hidden}
 .gctl b{font-family:var(--display);font-size:30px;line-height:1;text-align:center}.gctl b small{font-size:14px;color:var(--muted);margin-left:2px}
 .gsets{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.gsets span{padding:6px 10px;border-radius:999px;background:var(--sunken);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}.gsets span.on{background:var(--coral);color:var(--on-accent);border-color:transparent}
 .gbig{font-size:26px!important;padding:20px!important;border-radius:18px}
+.gact{display:flex;justify-content:center}.vt-gym .gact{view-transition-name:gact}.vt-draft .ex,.vt-draft .exsum{view-transition-name:var(--vtn)}.vt-draft header.top{view-transition-name:vt-hdr}.vt-draft nav{view-transition-name:vt-nav}.vt-draft #ns-bar{view-transition-name:vt-bar}.vt-draft #rest{view-transition-name:vt-rest}.vt-draft #train-tabs{view-transition-name:vt-tabs}::view-transition-group(vt-hdr),::view-transition-group(vt-nav),::view-transition-group(vt-bar),::view-transition-group(vt-rest),::view-transition-group(vt-tabs){animation:none}.gact>.gbig{width:100%}
+::view-transition-group(gact){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.95,.25,1.08)}
+::view-transition-old(gact),::view-transition-new(gact){animation-duration:.32s;height:100%;width:100%;object-fit:contain}
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.9,.3,1)}
+.gring{position:relative;width:min(52vw,200px);aspect-ratio:1;border-radius:50%;padding:0;border:0;background:radial-gradient(circle at 50% 40%,var(--surface),var(--sunken) 70%);box-shadow:0 18px 40px -20px rgba(0,0,0,.8),inset 0 0 0 1px var(--line);display:grid;place-items:center;color:var(--ink)}
+.gring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.gring .trk{fill:none;stroke:var(--line);stroke-width:5}
+.gring .arc{fill:none;stroke:var(--coral);stroke-width:7;stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset .3s linear,stroke .3s}
+.gr-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:0 22px}
+.gr-l{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.gr-t{font-family:var(--display);font-size:clamp(52px,17vw,68px);line-height:1;font-variant-numeric:tabular-nums}
+.gr-n{font-size:12.5px;font-weight:600;color:var(--coral-ink);max-width:150px}.gr-s{font-size:11px;color:var(--muted);margin-top:4px}
+.gring.go .arc{stroke:var(--good)}.gring.go .gr-l{color:var(--good)}.gring.go{animation:beat 1s cubic-bezier(.3,0,.2,1) infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.045)}30%{transform:scale(1)}}
+.gbig.ready{animation:readyIn .9s cubic-bezier(.2,.9,.25,1)}@keyframes readyIn{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--coral) 70%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+.gsets span.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{0%{transform:scale(.6);opacity:.3}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.stamp{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none}
+.st-disc{width:190px;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#1a1200;
+ background:radial-gradient(circle,#0000 13%,#000a 13.5%,#0000 15%),repeating-radial-gradient(circle,#ffd970 0 6px,#f2b52a 6px 7px),#f2b52a;
+ box-shadow:0 0 0 6px #7a5200,0 0 0 9px #ffd970,0 26px 60px -12px rgba(0,0,0,.8);transform:rotate(-12deg);animation:slam .55s cubic-bezier(.2,1.5,.4,1) both}
+.st-k{font-size:13px;font-weight:900;letter-spacing:.24em;text-transform:uppercase}.st-disc b{font-family:var(--display);font-size:54px;line-height:.95}.st-disc b small{font-size:20px;margin-left:3px}.st-d{font-size:14px;font-weight:800}
+.stamp.out .st-disc{animation:stampOut .55s ease-in forwards}
+@keyframes slam{0%{transform:scale(2.4) rotate(-30deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-12deg);opacity:1}}
+@keyframes stampOut{to{transform:translateY(-40vh) scale(.4) rotate(10deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gring.go,.gbig.ready,.gsets span.pop,.st-disc{animation:none!important}}
 .gnav button{padding:14px}.ic.flip{transform:rotate(180deg)}
 .gymbtn{border-color:var(--coral);color:var(--coral-ink);font-weight:700}
 :focus-visible{outline:2px solid var(--coral);outline-offset:2px}
@@ -427,7 +452,7 @@ small.down{color:var(--good)}small.up{color:var(--bad)}
         <input type="file" id="import" accept="application/json,.json" hidden>
       </div>
     </div>
-    <p class="jp-sig"><b>Carnet Sèche</b>v2.8 — Developed by J.P</p>
+    <p class="jp-sig"><b>Carnet Sèche</b>v2.9 — Developed by J.P</p>
   </section>
 
   <!-- POIDS -->
@@ -1012,9 +1037,9 @@ function renderDraft(){
     const kc=exKcal(e);
     const ssA=!c&&e.ss&&draft[i+1]&&!cardioOf(draft[i+1].name),ssB=!c&&draft[i-1]&&draft[i-1].ss&&!cardioOf(draft[i-1].name),canSS=!c&&draft[i+1]&&!cardioOf(draft[i+1].name);
     const allDone=e.name.trim()&&e.lines.length&&e.lines.every(l=>l.done);
-    if(allDone&&i!==exFocus&&!e._open)return `<div class="exsum" data-i="${i}">${EXV.svg(e.name,'sm')}<span class="grow"><b>${esc(e.name)}</b><small>${e.lines.map(l=>lineTxt(e.name,l)).join(' / ')}</small></span><span class="okic">${ic('check')}</span><button type="button" data-exopen="${i}">Modifier</button></div>`;
+    if(allDone&&i!==exFocus&&!e._open)return `<div class="exsum" data-i="${i}" style="--vtn:exv${i}">${EXV.svg(e.name,'sm')}<span class="grow"><b>${esc(e.name)}</b><small>${e.lines.map(l=>lineTxt(e.name,l)).join(' / ')}</small></span><span class="okic">${ic('check')}</span><button type="button" data-exopen="${i}">Modifier</button></div>`;
     const sg=c?null:suggestNext(e.name),rm1=lp&&!c?best1RM(lp):0,st=stagnation(e.name);
-    return `<div class="ex ${ssA?'ss-a':''} ${ssB?'ss-b':''}" data-i="${i}">
+    return `<div class="ex ${ssA?'ss-a':''} ${ssB?'ss-b':''}" data-i="${i}" style="--vtn:exv${i}">
     ${ssA||ssB?`<span class="sstag">${ic('link')}Superset ${ssA?'1/2 · puis '+esc(draft[i+1].name||'exercice suivant'):'2/2 · repos après'}</span>`:''}
     <div class="exhead">${EXV.svg(e.name,'sm')}<div class="field grow"><label for="ex-n-${i}">${ic(c?'activity':'dumbbell')}Exercice</label><input id="ex-n-${i}" data-k="name" value="${esc(e.name)}" placeholder="Développé couché" autocomplete="off" list="ex-names"></div><button type="button" class="btn-ghost" data-rm="${i}" aria-label="Retirer l'exercice">${ic('x')}</button></div>
     ${lp||sg?`<div class="last">${ic(sg?'rocket':'trophy')}<span>${lp?`Dernière : ${lp.lines.map(l=>lineTxt(lp.name,l)).join(' / ')}`:''}${lp&&sg?' → ':''}${sg?`<b>vise ${fkg(sg.kg)} kg × ${sg.reps}</b>`:''}</span></div>`:''}
@@ -1158,14 +1183,14 @@ function wireDraft(){
     const sb=e.target.closest('[data-ss]');if(sb){ex.ss=!ex.ss;renderDraft();if(ex.ss)toast('Superset : '+(ex.name||'exercice')+' puis '+(draft[i+1].name||'le suivant'));return;}
     const ok=e.target.closest('[data-ok]');if(ok){exFocus=i;const l=ex.lines[+ok.dataset.ok];
       if(l.done){l.done=false;l.t='';}else{l.done=true;l.t=nowHM();if(!draftStart||!draft.some(x=>x.lines.some(y=>y.done&&y!==l)))draftStart=l.t;haptic('strong');
-        const b=bestEver(ex.name,editId);if(!cardioOf(ex.name)&&b>0&&num(l.kg)>b){confetti();toast('Nouveau record : '+fkg(num(l.kg))+' kg !');}else toast(pick(CHEERS)+' · '+l.t);
+        const b=bestEver(ex.name,editId);if(!cardioOf(ex.name)&&b>0&&num(l.kg)>b){confetti();prStamp(num(l.kg),b);}else toast(pick(CHEERS)+' · '+l.t);
         if(!cardioOf(ex.name))restAfter(i);}
-      renderDraft();return;}
+      morph(renderDraft,'draft');return;}
     const al=e.target.closest('[data-addl]');if(al){const last=ex.lines[ex.lines.length-1]||{};ex.lines.push(stripLine(last));renderDraft();
       const rows=document.querySelectorAll(`.ex[data-i="${i}"] .lrow[data-l]`);rows[rows.length-1]?.querySelector('input')?.focus();return;}
     const rl=e.target.closest('[data-rml]');if(rl){if(ex.lines.length>1){const j=+rl.dataset.rml,old=ex.lines.splice(j,1)[0];renderDraft();undoBar('Ligne supprimée',()=>{ex.lines.splice(j,0,old);renderDraft();});}return;}
     const rm=e.target.closest('[data-rm]');if(rm){const old=draft.splice(i,1)[0];renderDraft();undoBar((old.name||'Exercice')+' retiré',()=>{draft.splice(i,0,old);renderDraft();});return;}
-    const xo=e.target.closest('[data-exopen]');if(xo){ex._open=true;renderDraft();return;}
+    const xo=e.target.closest('[data-exopen]');if(xo){ex._open=true;morph(renderDraft,'draft');return;}
     const xi=e.target.closest('.exinfo>summary');if(xi){ex._info=!ex._info;return;}
   });
   $('#edit-banner').addEventListener('click',e=>{if(e.target.closest('[data-cancel-edit]')){resetDraft();toast('Modification annulée');}});
@@ -1714,6 +1739,10 @@ const haptic=(()=>{let lab=null;return function(kind='light'){
 };})();
 
 /* ---------- CONFETTIS DORÉS ---------- */
+function prStamp(kg,prev){if(calm()){toast('Nouveau record : '+fkg(kg)+' kg !');return;}
+  const el=document.createElement('div');el.className='stamp';el.setAttribute('role','status');
+  el.innerHTML=`<span class="st-disc"><span class="st-k">Record</span><b>${fkg(kg)}<small>kg</small></b><span class="st-d">+${fkg(Math.round((kg-prev)*100)/100)} kg</span></span>`;
+  document.body.appendChild(el);haptic('strong');setTimeout(()=>haptic('strong'),140);setTimeout(()=>el.classList.add('out'),1500);setTimeout(()=>el.remove(),2100);}
 function confetti(){
   try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
   const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);
@@ -1854,24 +1883,26 @@ function renderReview(){
 }
 
 /* ---------- MINUTEUR DE REPOS ---------- */
-const RT={end:0,t:null,total:90};
+const RT={ended:0,inSet:false,lastTick:null,end:0,t:null,total:90};
 function beep(){try{const A=window.AudioContext||window.webkitAudioContext;const c=RT.ac||(RT.ac=new A());const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.25,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.5);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.55);}catch(e){}}
 function startRest(sec){
   if(sec==null)sec=S.prefs.rest==null||S.prefs.rest===''?90:+S.prefs.rest;if(!sec)return;RT.total=sec;RT.end=Date.now()+sec*1000;
   try{const A=window.AudioContext||window.webkitAudioContext;if(A&&!RT.ac)RT.ac=new A();}catch(e){}
-  clearInterval(RT.t);RT.t=setInterval(tickRest,250);tickRest();$('#rest').hidden=false;document.body.classList.add('resting');
+  RT.lastTick=null;clearInterval(RT.t);RT.t=setInterval(tickRest,250);tickRest();$('#rest').hidden=false;document.body.classList.add('resting');
 }
 function restAfter(i){const e=draft[i],nx=draft[i+1],pv=draft[i-1];
   if(e.ss&&nx&&!cardioOf(nx.name)){stopRest();setTimeout(()=>toast('Enchaîne : '+(nx.name||'exercice suivant')),900);return 'next';}
   if(pv&&pv.ss&&!cardioOf(pv.name)){const b=S.prefs.rest==null||S.prefs.rest===''?90:+S.prefs.rest;if(b)startRest(b+30);return 'back';}
   startRest();return '';}
-function stopRest(){clearInterval(RT.t);RT.t=null;RT.end=0;$('#rest').hidden=true;document.body.classList.remove('resting');renderGymTimer();}
+function stopRest(){const was=RT.end>0;clearInterval(RT.t);RT.t=null;RT.end=0;$('#rest').hidden=true;document.body.classList.remove('resting');renderGymTimer();if(was&&!$('#gym').hidden&&!RT.inSet)morph(renderGym);}
 function tickRest(){
   const left=Math.max(0,Math.ceil((RT.end-Date.now())/1000)),txt=Math.floor(left/60)+':'+pad(left%60);
   $('#rest-t').textContent=txt;$('#rest-bar').style.width=(100-left/RT.total*100)+'%';renderGymTimer(txt,left);
-  if(left<=0){stopRest();haptic('end');beep();toast('Repos terminé, c\'est reparti !');}
+  if(left<=0){RT.ended=Date.now();const g=!$('#gym').hidden;stopRest();haptic('end');beep();if(!g)toast('Repos terminé, c\'est reparti !');}
 }
-function renderGymTimer(txt,left){const g=$('#gym-timer');if(!g)return;if(!RT.end){g.hidden=true;return;}g.hidden=false;g.querySelector('b').textContent=txt||'';}
+function renderGymTimer(txt,left){const g=$('#gym-timer');if(!g)return;if(!RT.end){g.hidden=true;return;}g.hidden=false;g.querySelector('b').textContent=txt||'';
+  const t=$('#gr-t');if(!t||left==null)return;t.textContent=txt;$('#gr-arc').style.strokeDashoffset=(100-left/RT.total*100).toFixed(2);
+  const ring=t.closest('.gring');if(left<=3&&left>0){if(!ring.classList.contains('go'))ring.classList.add('go');$('#gr-l').textContent='Prêt ?';if(RT.lastTick!==left){RT.lastTick=left;haptic();}}}
 
 /* ---------- DISQUES ---------- */
 const PLATES=[25,20,15,10,5,2.5,1.25],PCOL={25:'#D63A3A',20:'#2F6FDB',15:'#E8B923',10:'#2E9E5B',5:'#F2F2F2',2.5:'#2B2B2B',1.25:'#A7ADB4'},PHT={25:66,20:66,15:58,10:50,5:38,2.5:30,1.25:24};
@@ -1943,6 +1974,12 @@ let WL=null;
 async function wakeOn(){try{if('wakeLock' in navigator&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null;});}}catch(e){WL=null;}}
 function wakeOff(){try{WL&&WL.release();}catch(e){}WL=null;}
 function gymLine(e){let j=e.lines.findIndex(l=>!l.done);if(j<0){e.lines.push({...stripLine(e.lines[e.lines.length-1]),ts:[]});j=e.lines.length-1;}return j;}
+const calm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+function morph(fn,scope){const h=document.documentElement;if(document.startViewTransition&&!calm()){try{h.classList.add('vt-'+(scope||'gym'));const t=document.startViewTransition(fn);t.finished.finally(()=>h.classList.remove('vt-'+(scope||'gym')));return;}catch(e){h.classList.remove('vt-'+(scope||'gym'));}}fn();}
+function gymRingHTML(e,l,ts){const left=Math.max(0,Math.ceil((RT.end-Date.now())/1000)),nset=Math.min(ts.length+1,parseInt(l.sets)||1),all=ts.length>=(parseInt(l.sets)||1);
+  return `<button type="button" class="gring ${left<=3?'go':''}" data-gym="skiprest" aria-label="Repos en cours, touche pour passer">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="46"/><circle class="arc" id="gr-arc" cx="50" cy="50" r="46" pathLength="100" style="stroke-dashoffset:${(100-left/RT.total*100).toFixed(2)}"/></svg>
+    <span class="gr-in"><span class="gr-l" id="gr-l">${left<=3?'Prêt ?':'Repos'}</span><b class="gr-t" id="gr-t">${Math.floor(left/60)}:${pad(left%60)}</b><span class="gr-n">${all?'Exercice suivant ensuite':`Puis série ${nset} · ${fkg(num(l.kg)||0)} kg × ${l.reps||0}`}</span><span class="gr-s">Touche pour passer</span></span></button>`;}
 function renderGym(){
   const e=draft[gymI];if(!e){closeGym();return;}
   const c=cardioOf(e.name),j=gymLine(e),l=e.lines[j],ts=l.ts||[],m=MACHINE[key(e.name)],tip=TIPS[key(e.name)],sg=suggestNext(e.name),lp=lastPerf(e.name,editId);
@@ -1957,28 +1994,29 @@ function renderGym(){
    ${tip?`<div class="exmeta tipl">${ic('info')}<span>${esc(tip)}</span></div>`:''}
    ${sg?`<div class="last">${ic('trophy')}<span>Conseil : ${fkg(sg.kg)} kg × ${sg.reps} (${sg.why})</span></div>`:lp?`<div class="last">${ic('trophy')}<span>Dernière fois : ${lp.lines.map(x=>lineTxt(lp.name,x)).join(' / ')}</span></div>`:''}
    <div class="gsteps">${c?step('incl',c.lab[0],c.u[0]==='%'?1:1,'')+step('speed',c.lab[1],0.5,'')+step('min',c.lab[2],5,' min'):step('kg','Charge',2.5,' kg')+step('reps','Répétitions',1,'')}</div>
-   ${c?'':`<div class="gsets">${Array.from({length:Math.max(1,parseInt(l.sets)||1)},(_,k)=>`<span class="${k<ts.length?'on':''}">${k<ts.length?esc(ts[k]):'Série '+(k+1)}</span>`).join('')}</div>`}
+   ${c?'':`<div class="gsets">${Array.from({length:Math.max(1,parseInt(l.sets)||1)},(_,k)=>`<span class="${k<ts.length?'on':''} ${gymLast&&gymLast.i===gymI&&gymLast.j===j&&gymLast.k===k&&Date.now()-gymLast.at<1200?'pop':''}">${k<ts.length?esc(ts[k]):'Série '+(k+1)}</span>`).join('')}</div>`}
    ${!c&&isBarbell(e.name)&&num(l.kg)>0?`<div class="gplates">${platesHTML(num(l.kg),+(S.prefs.bar??20),true)}</div>`:''}
-   <button type="button" class="btn-primary gbig" data-gym="set">${ic('check')}${c?'Cardio terminé':`Série ${Math.min(ts.length+1,parseInt(l.sets)||1)} faite`}</button>
+   <div class="gact">${!c&&RT.end>Date.now()?gymRingHTML(e,l,ts):`<button type="button" class="btn-primary gbig ${Date.now()-RT.ended<1600?'ready':''}" data-gym="set">${ic('check')}${c?'Cardio terminé':`Série ${Math.min(ts.length+1,parseInt(l.sets)||1)} faite`}</button>`}</div>
    <div class="row gnav"><button type="button" class="grow" data-gym="prev" ${gymI===0?'disabled':''}>${ic('chev','flip')}Précédent</button>${c?'':`<button type="button" data-gym="addset">${ic('plus')}Série</button>`}<button type="button" class="grow" data-gym="next">${gymI===draft.length-1?'Terminer':'Suivant'}${ic('chev')}</button></div>
    ${(()=>{const g=gymLast,ge=g&&draft[g.i],gl=ge&&ge.lines[g.j];if(!gl)return '';const cur=(gl.fs||[])[g.k]||'';return `<div class="gfeel"><span class="small muted">Ressenti · ${esc(ge.name)}, série ${g.k+1}</span><div class="feel">${['f','c','d'].map(v=>`<button type="button" class="${cur===v?'on fv-'+v:''}" data-gfeel="${v}">${FEEL[v]}</button>`).join('')}</div></div>`;})()}
    ${e.lines.filter(x=>x.done).length?`<div class="small muted">Fait : ${e.lines.filter(x=>x.done).map(x=>lineTxt(e.name,x)+(x.t?' ('+x.t+')':'')).join(' · ')}</div>`:''}`;
   paintIcons($('#gym-body'));renderGymTimer(RT.end?$('#rest-t').textContent:'');
 }
-function gymSet(){
+function gymSet(){RT.inSet=true;try{gymSet0();}finally{RT.inSet=false;}}
+function gymSet0(){
   const e=draft[gymI],c=cardioOf(e.name),j=gymLine(e),l=e.lines[j];l.ts=l.ts||[];const t=nowHM();if(!draftStart||!draft.some(x=>x.lines.some(y=>y.done||(y.ts&&y.ts.length))))draftStart=t;
   if(c){l.done=true;l.t=t;toast(pick(CHEERS));haptic('strong');renderGym();saveDraft();return;}
   l.ts.push(t);
-  const b=bestEver(e.name,editId);if(b>0&&num(l.kg)>b&&!l.pr){l.pr=1;confetti();toast('Nouveau record : '+fkg(num(l.kg))+' kg !');}
+  const b=bestEver(e.name,editId);if(b>0&&num(l.kg)>b&&!l.pr){l.pr=1;confetti();prStamp(num(l.kg),b);}
   if(l.ts.length>=(parseInt(l.sets)||1)){l.done=true;l.t=t;}
-  gymLast={i:gymI,j,k:l.ts.length-1};
+  gymLast={i:gymI,j,k:l.ts.length-1,at:Date.now()};
   haptic('strong');if(!(l.pr&&l.ts.length===1))toast(pick(CHEERS)+' · '+t);
   saveDraft();
   const nx=draft[gymI+1],pv=draft[gymI-1];
   if(e.ss&&nx&&!cardioOf(nx.name)&&nx.lines.some(x=>!x.done)){stopRest();gymI++;setTimeout(()=>toast('Enchaîne : '+nx.name),900);}
   else if(pv&&pv.ss&&!cardioOf(pv.name)){restAfter(gymI);if(pv.lines.some(x=>!x.done))gymI--;}
   else startRest();
-  renderGym();
+  morph(renderGym);
 }
 function gymStep(k,d){
   const e=draft[gymI],j=gymLine(e);let l=e.lines[j];
@@ -1993,6 +2031,7 @@ function wireGym(){
     const b=e.target.closest('[data-gym]');if(!b)return;const a=b.dataset.gym;
     if(a==='close')closeGym();
     else if(a==='set')gymSet();
+    else if(a==='skiprest'){RT.ended=Date.now();stopRest();}
     else if(a==='timer')tmOpen();
     else if(a==='addset'){const ex=draft[gymI],j=gymLine(ex);ex.lines[j].sets=(parseInt(ex.lines[j].sets)||0)+1;renderGym();saveDraft();}
     else if(a==='prev'){gymI=Math.max(0,gymI-1);renderGym();}
